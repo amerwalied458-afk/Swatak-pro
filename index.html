@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+    <title>صوتك PRO | المنصة الاحترافية للتعليق الصوتي</title>
+    
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;900&family=Amiri:wght@400;700;900&family=Tajawal:wght@200;400;700;900&display=swap" rel="stylesheet">
+    
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body>
+
+    <div id="master-splash" class="splash-overlay">
+        <div class="splash-content">
+            <h1 class="main-logo-text">صوتك</h1>
+            <div class="progress-container">
+                <div id="splash-bar" class="progress-bar-fill"></div>
+            </div>
+            <div class="status-info">
+                <span class="status-text">جاري تهيئة محرك الذكاء الاصطناعي...</span>
+                <span class="version-tag">V1.0 PRO Edition</span>
+            </div>
+        </div>
+        <div class="developer-credits">
+            <p>تطوير المهندس: <strong>عامر وليد</strong></p>
+            <p>إدارة التسويق: <strong>أحمد خالد</strong></p>
+        </div>
+    </div>
+
+    <div class="app-shell" id="app-user-view">
+        <header class="app-header">
+            <div class="header-right">
+                <div class="brand-box">
+                    <span class="brand-name">صوتك</span>
+                    <span class="pro-badge">PRO</span>
+                </div>
+            </div>
+            <div class="header-left">
+                <button id="admin-login-trigger" class="btn-icon-only">
+                    <i class="fa-solid fa-shield-halved"></i>
+                </button>
+            </div>
+        </header>
+
+        <main class="main-content">
+            <section class="text-editor-area">
+                <div class="area-label">أدخل النص المراد تحويله</div>
+                <textarea id="main-text-input" class="voice-textarea" placeholder="اكتب هنا النص بالتشكيل لضمان أفضل نطق احترافي..."></textarea>
+                <div class="editor-footer">
+                    <span id="char-count">0 / 5000</span>
+                    <button id="clear-text" class="btn-sub"><i class="fa-solid fa-eraser"></i> مسح</button>
+                </div>
+            </section>
+
+            <section class="voice-gallery-area">
+                <div class="area-label">اختر المعلق الصوتي (خامات بشرية 100%)</div>
+                <div id="voices-list" class="voices-grid">
+                    </div>
+            </section>
+        </main>
+
+        <footer class="action-footer">
+            <div class="controls-row">
+                <div class="control-item">
+                    <label>السرعة</label>
+                    <input type="range" id="voice-speed" min="0.5" max="2" step="0.1" value="1">
+                </div>
+                <div class="control-item">
+                    <label>النبرة</label>
+                    <input type="range" id="voice-pitch" min="0.5" max="2" step="0.1" value="1">
+                </div>
+            </div>
+            <div class="buttons-row">
+                <button id="btn-preview" class="btn-secondary">
+                    <i class="fa-solid fa-play"></i> استماع لعينة
+                </button>
+                <button id="btn-generate-download" class="btn-main">
+                    <i class="fa-solid fa-cloud-arrow-down"></i> معالجة وتحميل MP3
+                </button>
+            </div>
+        </footer>
+    </div>
+
+    <div id="admin-panel" class="admin-shell" style="display: none;">
+        <header class="admin-header">
+            <button onclick="UIController.closeAdmin()" class="btn-back">
+                <i class="fa-solid fa-arrow-right"></i> رجوع للمستخدم
+            </button>
+            <span class="admin-title">لوحة تحكم عامر وليد</span>
+        </header>
+        
+        <div class="admin-body">
+            <div class="admin-card">
+                <h3>إضافة/استنساخ صوت جديد</h3>
+                <div class="form-group">
+                    <input type="text" id="voice-name" placeholder="اسم المعلق (مثلاً: أحمد الوقور)">
+                    <input type="text" id="voice-id" placeholder="Voice ID (من سيرفر الاستنساخ)">
+                    <select id="voice-category">
+                        <option value="young">شاب</option>
+                        <option value="adult">رجل/امرأة</option>
+                        <option value="elderly">رجل عجوز / وقور</option>
+                    </select>
+                    <input type="text" id="voice-image" placeholder="رابط صورة المعلق">
+                </div>
+                <button onclick="AdminController.addNewVoice()" class="btn-add">إضافة الصوت للمنصة</button>
+            </div>
+
+            <div class="admin-card">
+                <h3>إدارة الأصوات الحالية</h3>
+                <div id="admin-voices-list" class="admin-list">
+                    </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="pin-screen" class="pin-modal">
+        <div class="pin-box">
+            <i class="fa-solid fa-lock"></i>
+            <h2>رمز الوصول الماستر</h2>
+            <input type="password" id="master-pin-input" maxlength="4" placeholder="****">
+            <button onclick="UIController.verifyPin()">دخول الإدارة</button>
+        </div>
+    </div>
+
+    <script src="data.js"></script>
+    <script src="engine.js"></script>
+    <script src="ui-controller.js"></script>
+</body>
+</html>

@@ -1,0 +1,327 @@
+/* ==========================================================================
+    PROJECT: صوتك PRO - AI VOICE PLATFORM
+    DEVELOPER: AMER WALEED (SYSTEM ARCHITECT)
+    MARKETING: AHMED KHALED
+    MODULE: SUPREME UI/UX STYLESHEET
+    DESCRIPTION: HIGH-DENSITY PROFESSIONAL CSS FOR MOBILE & DESKTOP
+   ========================================================================== */
+
+:root {
+    /* لوحة الألوان الفاخرة - Dark Luxury Palette */
+    --bg-prime: #000000;
+    --bg-surface: #0a0a0a;
+    --bg-elevated: #121212;
+    --bg-panel: #1a1a1a;
+    --bg-active: #222222;
+    
+    /* الهوية البصرية - Brand Identity */
+    --accent-main: #f34e5d;      /* اللون الأساسي - حماسي */
+    --accent-gold: #d4af37;      /* للتميز والبريميوم */
+    --accent-success: #10b981;   /* للتحميل والنجاح */
+    
+    --text-pure: #ffffff;
+    --text-muted: #a0a0a0;
+    --text-dim: #666666;
+    
+    --border-main: #1f1f1f;
+    --border-light: #333333;
+    
+    /* أبعاد الواجهة */
+    --header-h: 70px;
+    --footer-h: 140px;
+    --radius-md: 15px;
+    --radius-lg: 30px;
+}
+
+/* ==========================================================================
+   1. التأسيس العام (GLOBAL FOUNDATION)
+   ========================================================================== */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    -webkit-tap-highlight-color: transparent;
+    outline: none !important;
+}
+
+body, html {
+    width: 100%;
+    height: 100dvh;
+    background-color: var(--bg-prime);
+    color: var(--text-pure);
+    font-family: 'Tajawal', sans-serif;
+    overflow: hidden;
+    user-select: none;
+}
+
+::-webkit-scrollbar { display: none; }
+
+/* ==========================================================================
+   2. شاشة البداية (SPLASH SCREEN LOGIC)
+   ========================================================================== */
+.splash-overlay {
+    position: fixed;
+    inset: 0;
+    background: radial-gradient(circle at center, #1a1a1a 0%, #000 100%);
+    z-index: 100000;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    transition: opacity 0.8s ease-in-out;
+}
+
+.main-logo-text {
+    font-family: 'Amiri', serif;
+    font-size: 8rem;
+    font-weight: 900;
+    background: linear-gradient(180deg, #ffffff 0%, #666666 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    filter: drop-shadow(0 0 40px rgba(243, 78, 93, 0.2));
+    animation: splashPulse 2s infinite;
+}
+
+.progress-container {
+    width: 240px;
+    height: 3px;
+    background: #222;
+    margin-top: 40px;
+    border-radius: 10px;
+    overflow: hidden;
+    position: relative;
+}
+
+.progress-bar-fill {
+    position: absolute;
+    left: 0;
+    top: 0;
+    height: 100%;
+    width: 0%;
+    background: var(--accent-main);
+    box-shadow: 0 0 20px var(--accent-main);
+    transition: width 1.5s cubic-bezier(0.65, 0, 0.35, 1);
+}
+
+.status-info { margin-top: 25px; text-align: center; }
+.status-text { font-size: 10px; color: var(--text-dim); letter-spacing: 3px; font-weight: 700; text-transform: uppercase; }
+.version-tag { display: block; margin-top: 8px; font-size: 10px; color: var(--accent-gold); font-weight: 900; }
+
+.developer-credits {
+    position: absolute;
+    bottom: 40px;
+    text-align: center;
+    font-size: 11px;
+    color: var(--text-dim);
+    line-height: 2.2;
+}
+.developer-credits strong { color: #fff; border-bottom: 1px solid var(--accent-gold); }
+
+/* ==========================================================================
+   3. هيكل التطبيق الرئيسي (APP VIEWPORT)
+   ========================================================================== */
+.app-shell {
+    display: flex;
+    flex-direction: column;
+    height: 100dvh;
+    width: 100vw;
+    background: var(--bg-prime);
+}
+
+.app-header {
+    height: var(--header-h);
+    padding: 0 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid var(--bg-surface);
+}
+
+.brand-box { display: flex; align-items: center; gap: 10px; }
+.brand-name { font-size: 24px; font-weight: 900; letter-spacing: -1px; }
+.pro-badge { background: var(--accent-main); font-size: 9px; font-weight: 900; padding: 3px 10px; border-radius: 6px; }
+
+.btn-icon-only { background: none; border: none; color: var(--text-dim); font-size: 20px; cursor: pointer; }
+
+/* منطقة المحتوى */
+.main-content {
+    flex: 1;
+    overflow-y: auto;
+    padding: 20px;
+}
+
+.area-label { font-size: 12px; font-weight: 900; color: var(--text-dim); margin-bottom: 15px; text-transform: uppercase; letter-spacing: 1px; }
+
+/* محرر النصوص */
+.text-editor-area { margin-bottom: 35px; }
+.voice-textarea {
+    width: 100%;
+    height: 200px;
+    background: var(--bg-surface);
+    border: 1px solid var(--border-main);
+    border-radius: var(--radius-md);
+    padding: 20px;
+    color: #fff;
+    font-family: inherit;
+    font-size: 16px;
+    line-height: 1.8;
+    resize: none;
+    transition: 0.3s;
+}
+.voice-textarea:focus { border-color: var(--accent-main); background: var(--bg-elevated); }
+
+.editor-footer { display: flex; justify-content: space-between; align-items: center; margin-top: 12px; font-size: 11px; color: var(--text-dim); }
+.btn-sub { background: none; border: none; color: var(--accent-main); font-size: 11px; font-weight: 700; cursor: pointer; }
+
+/* معرض الأصوات (The Grid) */
+.voices-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 15px;
+    padding-bottom: 30px;
+}
+
+.voice-card {
+    background: var(--bg-surface);
+    border: 1px solid var(--border-main);
+    border-radius: 20px;
+    padding: 15px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    position: relative;
+    transition: 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.voice-card.active { border-color: var(--accent-main); background: var(--bg-panel); transform: scale(1.05); }
+
+.voice-img {
+    width: 70px;
+    height: 70px;
+    background: var(--bg-active);
+    border-radius: 50%;
+    margin-bottom: 12px;
+    overflow: hidden;
+    border: 2px solid var(--border-light);
+}
+.voice-img img { width: 100%; height: 100%; object-fit: cover; }
+
+.v-name { font-size: 14px; font-weight: 900; margin-bottom: 5px; }
+.v-tag { font-size: 9px; font-weight: 700; color: var(--accent-gold); background: rgba(212, 175, 55, 0.1); padding: 2px 8px; border-radius: 4px; }
+
+/* تذييل الأوامر */
+.action-footer {
+    height: var(--footer-h);
+    background: #000;
+    border-top: 1px solid var(--border-main);
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.controls-row { display: flex; gap: 20px; }
+.control-item { flex: 1; }
+.control-item label { display: block; font-size: 10px; font-weight: 900; color: var(--text-dim); margin-bottom: 8px; }
+
+input[type="range"] { -webkit-appearance: none; width: 100%; height: 4px; background: #222; border-radius: 10px; }
+input[type="range"]::-webkit-slider-thumb { -webkit-appearance: none; width: 18px; height: 18px; background: #fff; border-radius: 50%; border: 3px solid var(--accent-main); cursor: pointer; }
+
+.buttons-row { display: flex; gap: 12px; }
+.btn-main { flex: 2; background: var(--text-pure); color: #000; border: none; border-radius: 50px; font-weight: 900; font-size: 14px; display: flex; align-items: center; justify-content: center; gap: 10px; }
+.btn-secondary { flex: 1; background: var(--bg-panel); color: #fff; border: 1px solid var(--border-light); border-radius: 50px; font-weight: 700; font-size: 12px; }
+
+/* ==========================================================================
+   4. لوحة الإدارة (ADMIN SHELL)
+   ========================================================================== */
+.admin-shell {
+    position: fixed;
+    inset: 0;
+    background: #000;
+    z-index: 8000;
+    display: flex;
+    flex-direction: column;
+}
+
+.admin-header { height: 70px; border-bottom: 1px solid #222; display: flex; align-items: center; padding: 0 20px; gap: 20px; }
+.btn-back { background: none; border: none; color: var(--accent-main); font-weight: 900; font-size: 14px; cursor: pointer; }
+.admin-title { font-weight: 900; font-size: 18px; letter-spacing: 1px; }
+
+.admin-body { flex: 1; overflow-y: auto; padding: 20px; }
+.admin-card { background: var(--bg-surface); border: 1px solid #222; border-radius: 20px; padding: 25px; margin-bottom: 25px; }
+.admin-card h3 { font-size: 16px; font-weight: 900; margin-bottom: 20px; color: var(--accent-gold); }
+
+.form-group input, .form-group select {
+    width: 100%;
+    background: #000;
+    border: 1px solid #333;
+    padding: 15px;
+    border-radius: 12px;
+    color: #fff;
+    margin-bottom: 15px;
+    font-family: inherit;
+}
+
+.btn-add { width: 100%; background: var(--accent-main); color: #fff; border: none; padding: 18px; border-radius: 50px; font-weight: 900; font-size: 14px; }
+
+.admin-list-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: #000;
+    padding: 15px;
+    border-radius: 12px;
+    margin-bottom: 10px;
+    border: 1px solid #1a1a1a;
+}
+.btn-del { color: #ef4444; background: none; border: none; font-size: 16px; }
+
+/* ==========================================================================
+   5. شاشة الرمز السري (PIN MODAL)
+   ========================================================================== */
+.pin-modal {
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.95);
+    backdrop-filter: blur(20px);
+    z-index: 10000;
+    display: none;
+    align-items: center;
+    justify-content: center;
+}
+
+.pin-box {
+    width: 300px;
+    text-align: center;
+    background: var(--bg-surface);
+    padding: 40px 30px;
+    border-radius: 30px;
+    border: 1px solid #222;
+}
+
+.pin-box i { font-size: 40px; color: var(--accent-gold); margin-bottom: 20px; }
+.pin-box h2 { font-size: 18px; font-weight: 900; margin-bottom: 20px; }
+.pin-box input {
+    width: 100%;
+    background: #000;
+    border: 1px solid #333;
+    padding: 15px;
+    border-radius: 12px;
+    color: #fff;
+    text-align: center;
+    font-size: 24px;
+    letter-spacing: 15px;
+    margin-bottom: 20px;
+}
+
+.pin-box button { width: 100%; background: #fff; color: #000; border: none; padding: 15px; border-radius: 50px; font-weight: 900; }
+
+/* ==========================================================================
+   6. الرسوم المتحركة
+   ========================================================================== */
+@keyframes splashPulse {
+    0% { transform: scale(1); opacity: 1; }
+    50% { transform: scale(1.05); opacity: 0.8; }
+    100% { transform: scale(1); opacity: 1; }
+}
